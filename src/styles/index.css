@@ -111,12 +111,11 @@
 }
 
 :root {
-  --bg: #323232;
-  --bg-dark: #292929;
-  --bg-darker: #282828;
-  --grey: #a6a6a6;
-  /* The template's accent is a green, not a red. */
-  --accent: #2ecc71;
+  --bg: #fff;
+  --bg-dark: #f3f4f6;
+  --bg-darker: #e5e7eb;
+  --grey: #4b5563;
+  --accent: rgb(10 124 184);
   --white: #fff;
   --display: 'Sifonn-Basic', 'Oswald', sans-serif;
   --body: 'OpenSans-Light-webfont', 'Open Sans', sans-serif;
@@ -124,7 +123,7 @@
   --sans: 'Lato', sans-serif;
 }
 
-/* The template paints these elements with the accent green, not white. */
+/* The template paints these elements with the accent, not white. */
 .big-text,
 .plans-offer a,
 .plans-offer-gold a,
@@ -426,10 +425,7 @@ code {
 }
 #menu-wrap.shrink .container { min-height: 80px; }
 
-/* Logo: public/logo.png is your original artwork with a transparent background.
-   The wordmark is black, so a light plate sits behind it for legibility on the
-   dark navbar. The plate is a CSS background on the link - the image itself is
-   never modified. Box is 175x89 = the logo's native 1.97 aspect. */
+/* Use the transparent WINDUAR artwork directly so the navbar shows through. */
 .logo {
   position: absolute;
   left: 10px;
@@ -457,8 +453,8 @@ code {
   filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.8));
 }
 #menu-wrap.shrink .logo {
-  width: 142px;
-  height: 72px;
+  width: 140px;
+  height: 64px;
 }
 
 ul.slimmenu {
@@ -609,6 +605,24 @@ ul.slimmenu li ul.sub-menu li a:focus {
   border-radius: 1px;
 }
 
+@media (min-width: 960px) {
+  #menu-wrap .sixteen.columns {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 100px;
+  }
+  #menu-wrap.shrink .sixteen.columns { min-height: 80px; }
+  #menu-wrap .logo {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  #menu-wrap ul.slimmenu {
+    padding: 0 10px 0 0;
+    margin: 0;
+  }
+}
+
 /* ==========================================================
    #home
    ========================================================== */
@@ -673,7 +687,7 @@ ul.slimmenu li ul.sub-menu li a:focus {
   text-align: center;
   font-size: 38px;
   line-height: 38px;
-  /* the hero photo is bright, so the accent green needs a firmer shadow */
+  /* the hero photo is bright, so the accent needs a firmer shadow */
   text-shadow:
     0 0 12px rgba(0, 0, 0, 0.85),
     0 2px 6px rgba(0, 0, 0, 0.6);
@@ -1035,7 +1049,7 @@ ul.slimmenu li ul.sub-menu li a:focus {
   z-index: 2;
 }
 
-/* Dark wash: the photo behind the counters is busy, and the green figures
+/* Dark wash: the photo behind the counters is busy, and the accent figures
    have to stay legible on top of it. */
 #sep2::after {
   content: '';
@@ -1147,7 +1161,7 @@ ul.slimmenu li ul.sub-menu li a:focus {
   margin: 0;
 }
 
-/* Inline "Includes:" line. Items are separated by a green middle dot and wrap
+/* Inline "Includes:" line. Items are separated by an accent middle dot and wrap
    naturally, instead of a bulleted list. */
 .services-offer .svc-includes {
   text-align: center;
@@ -1324,7 +1338,7 @@ ul.slimmenu li ul.sub-menu li a:focus {
   right: 22px;
   font-family: 'FontAwesome';
   font-size: 30px;
-  color: rgba(46, 204, 113, 0.18);
+  color: rgb(10 124 184 / 18%);
   line-height: 1;
 }
 
@@ -1537,9 +1551,9 @@ textarea:focus {
 
 .inline-enquiry-btn {
   appearance: none;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.04);
-  color: #fff;
+  border: 1px solid #fff;
+  background: #fff;
+  color: #1f2937;
   padding: 8px 16px;
   font-family: var(--sans);
   font-size: 11px;
@@ -1549,8 +1563,9 @@ textarea:focus {
   transition: all 0.2s ease;
 }
 .inline-enquiry-btn:hover {
-  background: rgba(46, 204, 113, 0.16);
-  border-color: rgba(46, 204, 113, 0.7);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
 }
 
 .enquiry-modal-backdrop {
@@ -1648,8 +1663,8 @@ textarea:focus {
 .enquiry-form input:focus,
 .enquiry-form textarea:focus {
   outline: none;
-  border-color: rgba(46, 204, 113, 0.8);
-  box-shadow: 0 0 0 2px rgba(46, 204, 113, 0.15);
+  border-color: rgb(10 124 184 / 80%);
+  box-shadow: 0 0 0 2px rgb(10 124 184 / 15%);
 }
 
 .enquiry-submit {
@@ -1748,7 +1763,7 @@ textarea:focus {
 #footer .back-top:hover { color: #fff; box-shadow: 0 -5px 5px -5px #000; }
 
 /* ==========================================================
-   #about-us  (SunMaX company story)
+   #about-us  (Winduar company story)
    ========================================================== */
 #about-us {
   position: relative;
@@ -1850,7 +1865,7 @@ textarea:focus {
   display: block;
 }
 
-/* - why sunmax values - */
+/* - why winduar values - */
 #about-values {
   background: #292929;
   margin-top: 40px;
@@ -1870,7 +1885,7 @@ textarea:focus {
   margin-bottom: 20px;
   transition: background-color 0.3s ease, transform 0.3s ease;
 }
-.value-card:hover { background: #383838; transform: translateY(-3px); }
+.value-card:hover { transform: translateY(-3px); }
 
 .value-icon {
   width: 46px;
@@ -1878,7 +1893,7 @@ textarea:focus {
   line-height: 46px;
   margin: 0 auto 18px;
   border-radius: 50%;
-  background: rgba(46, 204, 113, 0.12);
+  background: rgb(10 124 184 / 12%);
   color: var(--accent);
   font-family: 'FontAwesome';
   font-size: 18px;
@@ -1924,7 +1939,7 @@ textarea:focus {
   height: 11px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.15);
+  box-shadow: 0 0 0 4px rgb(10 124 184 / 15%);
 }
 
 .tl-year {
@@ -1976,7 +1991,7 @@ textarea:focus {
   color: #a6a6a6;
   transition: color 0.3s ease, border-color 0.3s ease;
 }
-.certs li:hover { color: var(--accent); border-color: rgba(46, 204, 113, 0.5); }
+.certs li:hover { color: var(--accent); border-color: rgb(10 124 184 / 50%); }
 .certs li i {
   font-family: 'FontAwesome';
   font-size: 11px;
@@ -1989,7 +2004,7 @@ textarea:focus {
 #about-certs .about-cta a span { text-align: center; }
 
 /* ==========================================================
-   #products / #applications / #faqs  (SunMaX)
+   #products / #applications / #faqs  (Winduar)
    ========================================================== */
 #products,
 #applications {
@@ -2190,6 +2205,9 @@ textarea:focus {
 @media (max-width: 959px) {
   .container { width: 92%; }
 
+  #about-what-we-do > .container { gap: 16px; }
+  #about-what-we-do .one-third.column { flex-basis: 100%; }
+
   .three.columns,
   .four.columns,
   .five.columns,
@@ -2249,4 +2267,271 @@ textarea:focus {
   h1 { font-size: 30px; }
   .header-shadow-text { font-size: 38px; }
   .logo { font-size: 24px; width: 110px; height: 50px; }
+}
+
+/* Light page theme. The top info bar intentionally keeps its original styling. */
+body {
+  background: #fff;
+  color: #4b5563;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #1f2937;
+}
+
+#menu-wrap,
+#menu-wrap.shrink {
+  background: rgba(243, 244, 246, 0.97);
+  box-shadow: 0 2px 12px rgba(31, 41, 55, 0.1);
+}
+
+ul.slimmenu li a,
+.sub-toggle {
+  color: #263445;
+}
+
+ul.slimmenu li a:hover {
+  border-bottom-color: #263445;
+}
+
+ul.slimmenu li ul.sub-menu {
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(31, 41, 55, 0.12);
+}
+
+ul.slimmenu li ul.sub-menu li a {
+  color: #4b5563;
+}
+
+.logo img {
+  filter: none;
+}
+
+#about-us,
+#products,
+#applications,
+#testimonials,
+#contact,
+#about-values {
+  background: #fff;
+}
+
+#about,
+#services,
+#logos,
+#faqs,
+#footer,
+#sep2,
+#about-history,
+#about-certs {
+  background: #f3f4f6;
+}
+
+#royal_preloader {
+  background: #f3f4f6;
+}
+
+#royal_preloader .loader {
+  color: #1f2937;
+}
+
+#royal_preloader .loader div.fill {
+  background: var(--accent);
+}
+
+#about-what-we-do,
+.video-sections,
+.video-section-2,
+#link-apply {
+  background: inherit;
+}
+
+#about-what-we-do > .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 24px;
+}
+
+#about-what-we-do .one-third.column {
+  display: flex;
+  flex: 1 1 calc((100% - 48px) / 3);
+  flex-direction: column;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  box-shadow: 0 4px 14px rgba(31, 41, 55, 0.12);
+}
+
+#sep2::after {
+  background: rgba(243, 244, 246, 0.12);
+}
+
+.facts-wrap h5 {
+  color: #1f2937;
+}
+
+.facts-wrap-num {
+  border-color: rgba(31, 41, 55, 0.18);
+  box-shadow: inset 0 0 30px rgba(31, 41, 55, 0.06);
+}
+
+.services-offer,
+.plans-offer,
+.plans-offer-gold,
+.testimonial,
+.offer-card,
+.faq-item {
+  background: #fff;
+}
+
+.value-card {
+  background: #f8fafc;
+}
+
+#products .offer-card,
+#products .offer-card:hover,
+#applications .offer-card,
+#applications .offer-card:hover,
+#testimonials .testimonial,
+#testimonials .testimonial:hover {
+  background: #f8fafc;
+}
+
+.services-offer:hover,
+.testimonial:hover,
+.offer-card:hover,
+.faq-item:hover,
+.faq-item.open {
+  background: #f8fafc;
+}
+
+.services-offer .svc-desc,
+.services-offer .svc-include,
+.offer-card p,
+.testimonial blockquote p,
+.tm-meta span,
+#about-story p,
+.value-card p,
+.tl-body p,
+.certs li,
+.faq-a p,
+.contact-wrap p {
+  color: #4b5563;
+}
+
+#about-us p,
+#about p,
+#products p,
+#services p,
+#applications p,
+#testimonials p,
+#faqs p,
+#contact p,
+#footer p {
+  color: #4b5563;
+}
+
+.header-text p {
+  color: #4b5563;
+  opacity: 0.85;
+}
+
+.services-offer .svc-includes-label,
+.tm-meta strong,
+.contact-wrap p span,
+.button-map,
+.faq-q {
+  color: #1f2937;
+}
+
+.testimonial figcaption {
+  border-top-color: rgba(31, 41, 55, 0.12);
+}
+
+.icon-left1 {
+  color: #374151;
+}
+
+.input,
+input,
+textarea {
+  background: #f8fafc;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
+}
+
+label {
+  color: #4b5563;
+}
+
+#button-con button {
+  background: var(--accent);
+  color: #fff;
+}
+
+#button-con button:hover {
+  background: rgb(8 101 151);
+  color: #fff;
+}
+
+#ajaxsuccess {
+  color: #1f2937;
+}
+
+.button-map {
+  border-color: rgba(31, 41, 55, 0.15);
+}
+
+.button-map:hover {
+  background: #f3f4f6;
+}
+
+#footer .back-top {
+  background: #e5e7eb;
+  color: #4b5563;
+  box-shadow: 0 -5px 15px -5px rgba(31, 41, 55, 0.16);
+}
+
+.footer-logo {
+  filter: none;
+}
+
+.enquiry-modal {
+  background: #fff;
+  border-color: #e5e7eb;
+}
+
+.enquiry-close {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.enquiry-head h3,
+.enquiry-success p {
+  color: #1f2937;
+}
+
+.enquiry-form label {
+  color: #4b5563;
+}
+
+.enquiry-form input,
+.enquiry-form textarea {
+  background: #f8fafc;
+  border-color: #d1d5db;
+  color: #1f2937;
+}
+
+.enquiry-submit {
+  color: #fff;
 }

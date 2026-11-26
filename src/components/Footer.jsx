@@ -10,14 +10,14 @@ export default function Footer() {
         <div className="sixteen columns">
           <img
             className="footer-logo"
-            src="/logo.png"
-            alt="SunMaX logo"
+            src="/winduar-logo.png"
+            alt="Winduar logo"
             width="237"
             height="120"
             loading="lazy"
           />
           <p>
-            SunMaX<i className="fa fa-home icon-footer" />
+            Winduar<i className="fa fa-home icon-footer" />
             uPVC windows &amp; doors
           </p>
         </div>
@@ -55,7 +55,7 @@ export function Preloader() {
   return (
     <div id="royal_preloader" className="fading">
       <div className="loader">
-        SunMaX
+        Winduar
         <div className="fill" style={{ width: `${pct}%` }} />
       </div>
     </div>

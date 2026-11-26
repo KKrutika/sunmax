@@ -31,7 +31,7 @@ export default function AboutUs() {
           <HeaderText
             shadow="about us"
             title="about us"
-            subtitle="SunMaX is an architectural solutions and project execution company focused on delivering integrated solutions across aluminium, glass, uPVC, partitions and ACP structural works."
+            subtitle="Winduar is an architectural solutions and project execution company focused on delivering integrated solutions across aluminium, glass, uPVC, partitions and ACP structural works."
           />
         </div>
       </div>
@@ -62,7 +62,7 @@ export default function AboutUs() {
             <div className="about-media">
               <img
                 src={`${IMG}/u03.jpg`}
-                alt="SunMaX uPVC window installation in a modern home"
+                alt="Winduar uPVC window installation in a modern home"
                 loading="lazy"
                 decoding="async"
                 width="800"
@@ -95,8 +95,8 @@ export default function AboutUs() {
         <div className="container">
           <div className="sixteen columns reveal top">
             <HeaderText
-              shadow="why sunmax"
-              title="why sunmax"
+              shadow="why winduar"
+              title="why winduar"
               subtitle="The reasons our customers come back — and recommend us to others."
             />
           </div>

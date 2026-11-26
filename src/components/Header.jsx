@@ -31,7 +31,7 @@ const NAV = [
       { label: 'Renovation & Replacement', href: '#a-renovation-replacement' },
     ],
   },
-  { label: 'Why SunMaX', href: '#about-values' },
+  { label: 'Why Winduar', href: '#about-values' },
   { label: 'FAQs', href: '#faqs' },
   { label: 'Enquiry', href: '#contact' },
 ]
@@ -101,10 +101,10 @@ export default function Header() {
     <>
       <div className="top-info-bar">
         <div className="container top-info-inner">
-          <a href="tel:+919301956677" aria-label="Call SunMaX">
+          <a href="tel:+919301956677" aria-label="Call Winduar">
             <i className="fa fa-phone" aria-hidden="true" /> +91-9301956677
           </a>
-          <a href="mailto:sunmax.trade08@gmail.com" aria-label="Email SunMaX">
+          <a href="mailto:sunmax.trade08@gmail.com" aria-label="Email Winduar">
             <i className="fa fa-envelope-o" aria-hidden="true" /> sunmax.trade08@gmail.com
           </a>
         </div>
@@ -113,16 +113,8 @@ export default function Header() {
       <div id="menu-wrap" className={shrink ? 'shrink' : ''}>
         <div className="container">
           <div className="sixteen columns">
-            <a className="logo" href="#home" aria-label="SunMaX — home">
-              {/*
-                public/logo.png is your original logo, unaltered: the sunburst,
-                the "SunMaX" wordmark and the italic "Optimising Resources"
-                tagline in their original colours. Only the background was keyed
-                out (the JPEG had a transparency checkerboard burned into the
-                pixels), giving a true alpha channel. Nothing is cropped,
-                recoloured or retouched.
-              */}
-              <img src="/logo.png" alt="SunMaX — Optimising Resources" width="172" height="80" />
+            <a className="logo" href="#home" aria-label="Winduar — home">
+              <img src="/winduar-logo.png" alt="Winduar — Optimising Resources" width="172" height="80" />
             </a>
             <div className="menu-collapser">
               <div

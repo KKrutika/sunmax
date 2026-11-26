@@ -31,7 +31,7 @@ export default function Applications() {
               <div className="offer-media">
                 <img
                   src={`${IMG}/${img}.jpg`}
-                  alt={`${name} project with SunMaX uPVC windows and doors`}
+                  alt={`${name} project with Winduar uPVC windows and doors`}
                   loading="lazy"
                   decoding="async"
                   width="800"
