@@ -4,7 +4,7 @@ export const Icon = ({ name, className = '' }) => (
 
 export const SOCIALS = [
   { name: 'whatsapp', label: 'whatsapp', href: 'https://wa.me/919301956677' },
-  { name: 'envelope', label: 'email', href: 'mailto:sunmax.trade08@gmail.com' },
+  { name: 'envelope', label: 'email', href: 'mailto:winduar.ind@gmail.com' },
 ]
 
 export const SocialList = ({ className = 'list-social' }) => (

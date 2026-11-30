@@ -33,17 +33,17 @@ const NAV = [
   },
   { label: 'Why Winduar', href: '#about-values' },
   { label: 'FAQs', href: '#faqs' },
-  { label: 'Enquiry', href: '#contact' },
 ]
 
+const EMAIL_TO = 'winduar.ind@gmail.com'
 const WHATSAPP_NUMBER = '919301956677'
-const EMAIL_TO = 'sunmax.trade08@gmail.com'
 
 export default function Header() {
   const [shrink, setShrink] = useState(false)
   const [open, setOpen] = useState(false)
   const [enquiryOpen, setEnquiryOpen] = useState(false)
   const [enquirySent, setEnquirySent] = useState(false)
+  const [submittedEnquiry, setSubmittedEnquiry] = useState(null)
   const [enquiry, setEnquiry] = useState({ name: '', phone: '', siteDetails: '', address: '', measurements: '' })
   // which dropdown is expanded (mobile / click); null = all closed
   const [drop, setDrop] = useState(null)
@@ -63,6 +63,8 @@ export default function Header() {
   const openEnquiry = (event) => {
     if (event) event.preventDefault()
     setEnquirySent(false)
+    setSubmittedEnquiry(null)
+    setEnquiry({ name: '', phone: '', siteDetails: '', address: '', measurements: '' })
     setEnquiryOpen(true)
   }
 
@@ -77,25 +79,20 @@ export default function Header() {
 
   const submitEnquiry = (event) => {
     event.preventDefault()
-
-    const text = [
-      `Name: ${enquiry.name}`,
-      `Phone No.: ${enquiry.phone}`,
-      `Site Details: ${enquiry.siteDetails}`,
-      `Address: ${enquiry.address}`,
-      `Measurements: ${enquiry.measurements}`,
-    ].join('\n')
-
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
-    const mailBody = encodeURIComponent(`Name: ${enquiry.name}\nPhone No.: ${enquiry.phone}\nSite Details: ${enquiry.siteDetails}\nAddress: ${enquiry.address}\nMeasurements: ${enquiry.measurements}`)
-    const mailtoUrl = `mailto:${EMAIL_TO}?subject=${encodeURIComponent('New Enquiry from Website')}&body=${mailBody}`
-
-    window.open(whatsappUrl, '_blank')
-    window.location.href = mailtoUrl
-
+    setSubmittedEnquiry(enquiry)
     setEnquirySent(true)
     setEnquiry({ name: '', phone: '', siteDetails: '', address: '', measurements: '' })
   }
+
+  const whatsappMessage = submittedEnquiry
+    ? [
+      `Name: ${submittedEnquiry.name}`,
+      `Phone No.: ${submittedEnquiry.phone}`,
+      `Site Details: ${submittedEnquiry.siteDetails}`,
+      `Address: ${submittedEnquiry.address}`,
+      `Measurements: ${submittedEnquiry.measurements}`,
+    ].join('\n')
+    : ''
 
   return (
     <>
@@ -104,8 +101,8 @@ export default function Header() {
           <a href="tel:+919301956677" aria-label="Call Winduar">
             <i className="fa fa-phone" aria-hidden="true" /> +91-9301956677
           </a>
-          <a href="mailto:sunmax.trade08@gmail.com" aria-label="Email Winduar">
-            <i className="fa fa-envelope-o" aria-hidden="true" /> sunmax.trade08@gmail.com
+          <a href={`mailto:${EMAIL_TO}`} aria-label="Email Winduar">
+            <i className="fa fa-envelope-o" aria-hidden="true" /> {EMAIL_TO}
           </a>
         </div>
       </div>
@@ -148,7 +145,7 @@ export default function Header() {
                         className="scroll"
                         aria-haspopup="true"
                         aria-expanded={drop === item.label}
-                        onClick={item.label === 'Enquiry' ? openEnquiry : closeAll}
+                        onClick={closeAll}
                       >
                         {item.label}
                         <i className="fa fa-angle-down nav-caret" aria-hidden="true" />
@@ -179,7 +176,7 @@ export default function Header() {
                     <a
                       className="scroll"
                       href={item.href}
-                      onClick={item.label === 'Enquiry' ? openEnquiry : closeAll}
+                      onClick={closeAll}
                     >
                       {item.label}
                     </a>
@@ -187,6 +184,16 @@ export default function Header() {
                 </li>
               ))}
             </ul>
+            <a
+              className="whatsapp-nav-link"
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              aria-label="Chat with Winduar on WhatsApp at +91 93019 56677"
+              title="Chat with Winduar on WhatsApp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i className="fa fa-whatsapp" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>
@@ -230,8 +237,22 @@ export default function Header() {
             </div>
 
             {enquirySent ? (
-              <div className="enquiry-success">
-                <p>Thank you. Your enquiry has been noted and our team will contact you soon.</p>
+              <div className="enquiry-success" role="status">
+                <p>Your enquiry is ready. Choose Email or WhatsApp below, then press Send in the app to deliver it.</p>
+                <a
+                  className="enquiry-submit enquiry-contact-link"
+                  href={`mailto:${EMAIL_TO}?subject=${encodeURIComponent('New Enquiry from Website')}&body=${encodeURIComponent(whatsappMessage)}`}
+                >
+                  Email details
+                </a>
+                <a
+                  className="enquiry-submit enquiry-contact-link"
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp details
+                </a>
                 <button type="button" className="enquiry-submit" onClick={closeEnquiry}>Close</button>
               </div>
             ) : (
@@ -239,34 +260,34 @@ export default function Header() {
                 <div className="field-row">
                   <label>
                     Name
-                    <input type="text" value={enquiry.name} onChange={handleEnquiryChange('name')} required />
+                    <input type="text" value={enquiry.name} onChange={handleEnquiryChange('name')} maxLength={100} required />
                   </label>
                 </div>
                 <div className="field-row two-up">
                   <label>
                     Phone No.
-                    <input type="tel" value={enquiry.phone} onChange={handleEnquiryChange('phone')} required />
+                    <input type="tel" value={enquiry.phone} onChange={handleEnquiryChange('phone')} maxLength={30} required />
                   </label>
                 </div>
                 <div className="field-row">
                   <label>
                     Site Details
-                    <textarea rows="3" value={enquiry.siteDetails} onChange={handleEnquiryChange('siteDetails')} required />
+                    <textarea rows="3" value={enquiry.siteDetails} onChange={handleEnquiryChange('siteDetails')} maxLength={700} required />
                   </label>
                 </div>
                 <div className="field-row">
                   <label>
                     Address
-                    <textarea rows="3" value={enquiry.address} onChange={handleEnquiryChange('address')} required />
+                    <textarea rows="3" value={enquiry.address} onChange={handleEnquiryChange('address')} maxLength={700} required />
                   </label>
                 </div>
                 <div className="field-row">
                   <label>
                     Measurements
-                    <textarea rows="3" value={enquiry.measurements} onChange={handleEnquiryChange('measurements')} required />
+                    <textarea rows="3" value={enquiry.measurements} onChange={handleEnquiryChange('measurements')} maxLength={700} required />
                   </label>
                 </div>
-                <button type="submit" className="enquiry-submit">Submit</button>
+                <button type="submit" className="enquiry-submit">Continue</button>
               </form>
             )}
           </div>

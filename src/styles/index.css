@@ -407,7 +407,7 @@ code {
 
 #menu-wrap {
   position: fixed;
-  top: 36px;
+  top: 37px;
   left: 0;
   width: 100%;
   z-index: 1000;
@@ -603,6 +603,22 @@ ul.slimmenu li ul.sub-menu li a:focus {
   margin: 2px 0;
   background: #fff;
   border-radius: 1px;
+}
+.whatsapp-nav-link {
+  display: flex;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: 8px;
+  color: #25d366;
+  font-size: 22px;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+.whatsapp-nav-link:hover {
+  color: #128c7e;
 }
 
 @media (min-width: 960px) {
@@ -1683,7 +1699,6 @@ textarea:focus {
 .enquiry-submit:hover {
   filter: brightness(1.06);
 }
-
 .enquiry-success {
   padding-top: 16px;
 }
@@ -1693,6 +1708,11 @@ textarea:focus {
   margin-bottom: 18px;
   font-size: 15px;
 }
+.enquiry-contact-link {
+  display: block;
+  margin-bottom: 12px;
+  text-align: center;
+}
 
 @media (max-width: 640px) {
   .field-row.two-up {
@@ -1700,6 +1720,10 @@ textarea:focus {
   }
   .enquiry-modal {
     padding: 28px 18px 20px;
+  }
+  #menu-wrap,
+  #menu-wrap.shrink {
+    top: 74px;
   }
   .top-info-inner {
     justify-content: center;
@@ -2226,19 +2250,43 @@ textarea:focus {
   .logos-wrap { width: 33.333%; }
   .big-text { font-size: 34px; }
   #home { min-height: 560px; }
+  .header-shadow-text { font-size: 50px; }
+}
+
+@media (max-width: 1099px) {
   .menu-collapser { display: block; }
+  .collapse-button {
+    top: 42px;
+    transform: translateY(-50%);
+  }
+  #menu-wrap .sixteen.columns {
+    display: block;
+    padding-top: 100px;
+  }
+  #menu-wrap .logo {
+    top: 10px;
+    transform: none;
+  }
+  .whatsapp-nav-link {
+    position: absolute;
+    top: 42px;
+    right: 58px;
+    margin: 0;
+    transform: translateY(-50%);
+    z-index: 10001;
+  }
   ul.slimmenu {
     display: none;
     text-align: center;
-    padding-bottom: 15px;
+    padding: 0 10px 15px;
+    margin: 0;
   }
   ul.slimmenu.open { display: block; }
   ul.slimmenu li { display: block; padding-left: 0; }
   ul.slimmenu li::before { display: none !important; }
   ul.slimmenu li a { text-align: center; }
-  .header-shadow-text { font-size: 50px; }
 
-  /* Dropdowns become inline accordions */
+  /* Dropdowns become inline accordions. */
   .nav-caret { display: none; }
   .has-sub { position: relative; }
   .sub-toggle { display: block; }
@@ -2267,6 +2315,10 @@ textarea:focus {
   h1 { font-size: 30px; }
   .header-shadow-text { font-size: 38px; }
   .logo { font-size: 24px; width: 110px; height: 50px; }
+  .big-text {
+    font-size: clamp(24px, 7vw, 30px);
+    line-height: 1.15;
+  }
 }
 
 /* Light page theme. The top info bar intentionally keeps its original styling. */
@@ -2370,6 +2422,19 @@ ul.slimmenu li ul.sub-menu li a {
   border: 1px solid #d1d5db;
   border-radius: 5px;
   box-shadow: 0 4px 14px rgba(31, 41, 55, 0.12);
+}
+
+@media (max-width: 767px) {
+  #about-what-we-do > .container {
+    width: 100%;
+    padding: 0 16px;
+    gap: 16px;
+  }
+
+  #about-what-we-do .one-third.column {
+    flex: 1 1 100%;
+    width: 100%;
+  }
 }
 
 #sep2::after {
